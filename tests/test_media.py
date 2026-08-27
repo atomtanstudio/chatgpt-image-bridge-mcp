@@ -4,8 +4,8 @@ import base64
 
 import pytest
 
-from account_image_mcp.errors import BridgeError
-from account_image_mcp.media import decode_data_url, sniff_image_mime
+from chatgpt_image_bridge_mcp.errors import BridgeError
+from chatgpt_image_bridge_mcp.media import decode_data_url, sniff_image_mime
 
 PNG = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2nGQAAAAASUVORK5CYII="

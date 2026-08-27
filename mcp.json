@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "account-image": {
+    "chatgpt-image-bridge": {
       "type": "stdio",
       "command": "uv",
       "args": [
@@ -10,11 +10,11 @@
         "${PLUGIN_ROOT}",
         "--locked",
         "--no-dev",
-        "account-image-mcp",
+        "chatgpt-image-bridge-mcp",
         "--stdio"
       ],
       "env": {
-        "ACCOUNT_IMAGE_MCP_DATA_DIR": "${PLUGIN_DATA}",
+        "CHATGPT_IMAGE_BRIDGE_MCP_DATA_DIR": "${PLUGIN_DATA}",
         "UV_PROJECT_ENVIRONMENT": "${PLUGIN_DATA}/venv"
       },
       "cwd": "${PLUGIN_DATA}"

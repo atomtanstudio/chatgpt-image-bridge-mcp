@@ -3,7 +3,6 @@ from __future__ import annotations
 import argparse
 import asyncio
 import base64
-import os
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -87,6 +86,28 @@ def _job_result(jobs: ImageJobs, record: dict[str, Any], inline_image: bool) -> 
     )
 
 
+def _validate_http_host(host: str) -> None:
+    if host not in {"127.0.0.1", "localhost", "::1"}:
+        raise BridgeError(
+            "Refusing a non-loopback HTTP bind; this server has no portable HTTP authentication."
+        )
+
+
+def _resolve_source_path(path_value: str, config: Config) -> Path:
+    raw = Path(path_value).expanduser()
+    if not raw.is_absolute():
+        raise BridgeError("Local image paths must be absolute.")
+    try:
+        resolved = raw.resolve(strict=True)
+    except OSError as error:
+        raise BridgeError(f"Local image path does not exist: {raw}") from error
+    if config.allowed_roots and not any(
+        resolved == root or resolved.is_relative_to(root) for root in config.allowed_roots
+    ):
+        raise BridgeError("Local image path is outside CHATGPT_IMAGE_BRIDGE_MCP_ALLOWED_ROOTS.")
+    return resolved
+
+
 def build_server(
     config: Config | None = None,
     runtime: CodexRuntime | None = None,
@@ -96,7 +117,7 @@ def build_server(
     runtime = runtime or CodexRuntime(config)
     jobs = jobs or ImageJobs(config, runtime)
     mcp = MCPServer(
-        "Account Image MCP",
+        "ChatGPT Image Bridge",
         version=__version__,
         instructions=SERVER_INSTRUCTIONS,
     )
@@ -108,7 +129,10 @@ def build_server(
         url_values = data_urls or []
         if len(path_values) + len(url_values) > config.max_images:
             raise BridgeError(f"At most {config.max_images} images may be supplied.")
-        images = [read_image(Path(value), config.max_image_bytes) for value in path_values]
+        images = [
+            read_image(_resolve_source_path(value, config), config.max_image_bytes)
+            for value in path_values
+        ]
         images.extend(decode_data_url(value, config.max_image_bytes) for value in url_values)
         return images
 
@@ -318,14 +342,11 @@ def main() -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8788)
     args = parser.parse_args()
-    if (
-        args.http
-        and args.host not in {"127.0.0.1", "localhost", "::1"}
-        and os.environ.get("ACCOUNT_IMAGE_MCP_ALLOW_REMOTE") != "1"
-    ):
-        parser.error(
-            "Refusing a non-loopback HTTP bind without ACCOUNT_IMAGE_MCP_ALLOW_REMOTE=1; this alpha server has no portable HTTP authentication."
-        )
+    if args.http:
+        try:
+            _validate_http_host(args.host)
+        except BridgeError as error:
+            parser.error(str(error))
     mcp = build_server()
     if args.http:
         mcp.run(

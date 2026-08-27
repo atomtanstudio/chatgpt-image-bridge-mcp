@@ -1,10 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "account-image-mcp",
+  "name": "chatgpt-image-bridge-mcp",
   "version": "0.1.0",
   "description": "Generate, edit, save, and inspect images through a user's signed-in Codex and ChatGPT account.",
   "author": {
-    "name": "Rich Gates"
+    "name": "Rich",
+    "email": "admin@atomtan.studio"
   },
   "license": "MIT",
   "keywords": [

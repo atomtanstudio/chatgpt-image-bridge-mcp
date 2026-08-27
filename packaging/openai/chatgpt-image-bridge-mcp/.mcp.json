@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "account-image": {
+    "chatgpt-image-bridge": {
       "command": "uv",
       "args": [
         "run",
@@ -8,11 +8,11 @@
         "${PLUGIN_ROOT}",
         "--locked",
         "--no-dev",
-        "account-image-mcp",
+        "chatgpt-image-bridge-mcp",
         "--stdio"
       ],
       "env": {
-        "ACCOUNT_IMAGE_MCP_DATA_DIR": "${PLUGIN_DATA}",
+        "CHATGPT_IMAGE_BRIDGE_MCP_DATA_DIR": "${PLUGIN_DATA}",
         "UV_PROJECT_ENVIRONMENT": "${PLUGIN_DATA}/venv"
       }
     }

@@ -6,9 +6,10 @@ from pathlib import Path
 import pytest
 from mcp import Client
 
-from account_image_mcp.config import Config
-from account_image_mcp.jobs import ImageJobs
-from account_image_mcp.server import build_server
+from chatgpt_image_bridge_mcp.config import Config
+from chatgpt_image_bridge_mcp.errors import BridgeError
+from chatgpt_image_bridge_mcp.jobs import ImageJobs
+from chatgpt_image_bridge_mcp.server import _resolve_source_path, _validate_http_host, build_server
 
 PNG = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2nGQAAAAASUVORK5CYII="
@@ -87,3 +88,27 @@ async def test_generate_then_analyze_for_text_only_primary_model(tmp_path: Path)
         assert analyzed.structured_content is not None
         assert analyzed.structured_content["model"] == "fake-vision"
         assert "single visible black pixel" in analyzed.structured_content["analysis"]
+
+
+def test_http_transport_is_loopback_only() -> None:
+    _validate_http_host("127.0.0.1")
+    _validate_http_host("::1")
+    with pytest.raises(BridgeError, match="non-loopback"):
+        _validate_http_host("0.0.0.0")
+
+
+def test_local_image_paths_can_be_restricted(tmp_path: Path) -> None:
+    allowed = tmp_path / "allowed"
+    outside = tmp_path / "outside"
+    allowed.mkdir()
+    outside.mkdir()
+    inside_image = allowed / "inside.png"
+    outside_image = outside / "outside.png"
+    inside_image.write_bytes(PNG)
+    outside_image.write_bytes(PNG)
+    config = make_config(tmp_path)
+    config = Config(**{**config.__dict__, "allowed_roots": (allowed.resolve(),)})
+
+    assert _resolve_source_path(str(inside_image), config) == inside_image.resolve()
+    with pytest.raises(BridgeError, match="outside CHATGPT_IMAGE_BRIDGE_MCP_ALLOWED_ROOTS"):
+        _resolve_source_path(str(outside_image), config)

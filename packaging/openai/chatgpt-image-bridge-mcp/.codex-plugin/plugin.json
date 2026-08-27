@@ -1,9 +1,10 @@
 {
-  "name": "account-image-mcp",
+  "name": "chatgpt-image-bridge-mcp",
   "version": "0.1.0",
   "description": "Generate, save, and inspect images through the user's signed-in Codex account.",
   "author": {
-    "name": "Rich Gates"
+    "name": "Rich",
+    "email": "admin@atomtan.studio"
   },
   "license": "MIT",
   "keywords": [
@@ -14,10 +15,10 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Account Image MCP",
+    "displayName": "ChatGPT Image Bridge",
     "shortDescription": "Image generation plus vision for any primary model.",
     "longDescription": "Generate or edit account-backed images, save them into active project assets, and return OpenAI vision findings to text-only models.",
-    "developerName": "Rich Gates",
+    "developerName": "Rich",
     "category": "Developer Tools",
     "capabilities": [
       "Read",

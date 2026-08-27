@@ -43,22 +43,22 @@ class CodexRpc:
         except OSError as error:
             raise BridgeError(f"Could not start Codex: {error}") from error
         threading.Thread(
-            target=self._read_stdout, name="account-image-codex-out", daemon=True
+            target=self._read_stdout, name="chatgpt-image-bridge-codex-out", daemon=True
         ).start()
         threading.Thread(
-            target=self._read_stderr, name="account-image-codex-err", daemon=True
+            target=self._read_stderr, name="chatgpt-image-bridge-codex-err", daemon=True
         ).start()
         try:
             self.call(
                 "initialize",
                 {
                     "clientInfo": {
-                        "name": "account-image-mcp",
-                        "title": "Account Image MCP",
+                        "name": "chatgpt-image-bridge-mcp",
+                        "title": "ChatGPT Image Bridge",
                         "version": "0.1.0",
                     },
                     "capabilities": {
-                        "experimentalApi": False,
+                        "experimentalApi": True,
                         "requestAttestation": False,
                     },
                 },
@@ -97,7 +97,7 @@ class CodexRpc:
                         "id": message["id"],
                         "error": {
                             "code": -32601,
-                            "message": "The account image bridge does not expose client callbacks.",
+                            "message": "The ChatGPT Image Bridge does not expose client callbacks.",
                         },
                     }
                 )

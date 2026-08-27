@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+      - name: Verify lock file
+        run: uv lock --check
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check src tests scripts
+      - name: Test without bytecode or local caches
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: uv run pytest -p no:cacheprovider
+      - name: Build Python distributions
+        run: uv build
+      - name: Build and verify OpenAI compatibility artifact
+        run: python3 scripts/build_openai_plugin.py
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Audit locked Python dependencies
+        run: |
+          uv export --locked --no-dev --no-emit-project --output-file requirements-audit.txt
+          uvx pip-audit -r requirements-audit.txt

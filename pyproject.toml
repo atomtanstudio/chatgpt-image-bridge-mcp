@@ -3,13 +3,13 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "account-image-mcp"
+name = "chatgpt-image-bridge-mcp"
 version = "0.1.0"
-description = "Portable MCP image generation and vision bridge for a signed-in Codex account"
+description = "Portable image generation and vision bridge for a signed-in ChatGPT account"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-authors = [{ name = "Rich Gates" }]
+authors = [{ name = "Rich", email = "admin@atomtan.studio" }]
 keywords = ["mcp", "agent-plugin", "codex", "image-generation", "vision"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -26,7 +26,7 @@ dependencies = [
 ]
 
 [project.scripts]
-account-image-mcp = "account_image_mcp.server:main"
+chatgpt-image-bridge-mcp = "chatgpt_image_bridge_mcp.server:main"
 
 [dependency-groups]
 dev = [
@@ -45,7 +45,7 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 ignore = ["E501"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/account_image_mcp"]
+packages = ["src/chatgpt_image_bridge_mcp"]
 
 [tool.pytest.ini_options]
 addopts = "-q"
