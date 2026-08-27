@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "account-image-mcp",
+  "version": "0.1.0",
+  "description": "Generate, edit, save, and inspect images through a user's signed-in Codex and ChatGPT account.",
+  "author": {
+    "name": "Rich Gates"
+  },
+  "license": "MIT",
+  "keywords": [
+    "images",
+    "vision",
+    "mcp",
+    "agent-plugin",
+    "codex"
+  ]
+}

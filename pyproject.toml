@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "account-image-mcp"
+version = "0.1.0"
+description = "Portable MCP image generation and vision bridge for a signed-in Codex account"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Rich Gates" }]
+keywords = ["mcp", "agent-plugin", "codex", "image-generation", "vision"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+  "mcp>=2.0,<3",
+  "pydantic>=2.12,<3",
+]
+
+[project.scripts]
+account-image-mcp = "account_image_mcp.server:main"
+
+[dependency-groups]
+dev = [
+  "jsonschema>=4.25,<5",
+  "pyyaml>=6.0,<7",
+  "pytest>=8.4,<9",
+  "ruff>=0.14,<1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/account_image_mcp"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["src"]
+testpaths = ["tests"]

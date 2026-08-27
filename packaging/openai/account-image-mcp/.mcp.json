@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "account-image": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--project",
+        "${PLUGIN_ROOT}",
+        "--locked",
+        "--no-dev",
+        "account-image-mcp",
+        "--stdio"
+      ],
+      "env": {
+        "ACCOUNT_IMAGE_MCP_DATA_DIR": "${PLUGIN_DATA}",
+        "UV_PROJECT_ENVIRONMENT": "${PLUGIN_DATA}/venv"
+      }
+    }
+  }
+}
